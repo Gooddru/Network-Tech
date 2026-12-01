@@ -12,5 +12,5 @@ zone "ap.local" IN {
     type master;
     file "/var/named/ap.local.db";
     allow-transfer { none; };
-    allow-update { any; };
+    allow-update { none; };
 };

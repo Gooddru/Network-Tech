@@ -1,6 +1,6 @@
 $TTL 300
 @   IN SOA ns1.ap.local. hostmaster.ap.local. (
-        2026110801 ; YYYYMMDDnn
+        2026120101 ; YYYYMMDDnn
         43200      ; refresh
         3600       ; retry
         3600000    ; expire
