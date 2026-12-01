@@ -5,9 +5,10 @@ interface="${1:-}"
 
 choose_interface() {
     if [[ -n "$interface" ]]; then
+        interface="${interface%%@*}"
         return
     fi
-    interface="$(ip -o link show | awk -F': ' '$2 != "lo" {print $2; exit}')"
+    interface="$(ip -o link show | awk -F': ' '$2 != "lo" {sub(/@.*/, "", $2); print $2; exit}')"
     if [[ -z "$interface" ]]; then
         echo "Не удалось определить сетевой интерфейс" >&2
         exit 1

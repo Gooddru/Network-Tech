@@ -11,6 +11,10 @@ fi
 if command -v ss >/dev/null 2>&1; then
     connections="$(ss -Htn state established "( sport = :$port )" 2>/dev/null || true)"
 else
+    if ! command -v netstat >/dev/null 2>&1; then
+        echo 'Не найдены утилиты ss или netstat' >&2
+        exit 1
+    fi
     connections="$(netstat -nt 2>/dev/null | awk -v port=":$port" '$4 ~ port && $6 == "ESTABLISHED"' || true)"
 fi
 

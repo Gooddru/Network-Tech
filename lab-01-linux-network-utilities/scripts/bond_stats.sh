@@ -8,6 +8,11 @@ if [[ ! -r /proc/net/dev ]]; then
     exit 1
 fi
 
+if [[ ! "$bond_interface" =~ ^[[:alnum:]_.:-]+$ ]]; then
+    echo 'Некорректное имя сетевого интерфейса' >&2
+    exit 2
+fi
+
 awk -v interface="$bond_interface" '
     $1 == interface ":" {
         printf "%s interface=%s receive_packets=%s transmit_packets=%s\n", strftime("%Y-%m-%dT%H:%M:%S%z"), interface, $3, $11

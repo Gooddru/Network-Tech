@@ -3,7 +3,6 @@ set -euo pipefail
 
 wan_interface="${WAN_INTERFACE:-eth0}"
 lan_interface="${LAN_INTERFACE:-eth1}"
-wan_network="${WAN_NETWORK:-192.168.0.0/24}"
 real_host_network="${REAL_HOST_NETWORK:-192.168.0.0/24}"
 
 if [[ "${1:-}" == "--help" ]]; then
@@ -12,7 +11,6 @@ if [[ "${1:-}" == "--help" ]]; then
 
 WAN_INTERFACE=$wan_interface
 LAN_INTERFACE=$lan_interface
-WAN_NETWORK=$wan_network
 REAL_HOST_NETWORK=$real_host_network
 EOF
     exit 0

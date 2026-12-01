@@ -37,11 +37,20 @@ def calculate(network_text: str, computers: list[int]) -> list[tuple[int, ipaddr
     return sorted(result)
 
 
-for variant, (network, computers) in VARIANTS.items():
-    print(f"Вариант {variant}: исходная сеть {network}")
-    print("Сеть | Компьютеры | Подсеть | Маска | Пригодный диапазон")
-    for index, subnet in calculate(network, computers):
-        hosts = list(subnet.hosts())
-        host_range = f"{hosts[0]} - {hosts[-1]}" if hosts else "нет"
-        print(f"{index} | {computers[index - 1]} | {subnet.network_address}/{subnet.prefixlen} | {subnet.netmask} | {host_range}")
-    print()
+def main() -> None:
+    for variant, (network, computers) in VARIANTS.items():
+        print(f"Вариант {variant}: исходная сеть {network}")
+        print("Сеть | Компьютеры | Подсеть | Маска | Пригодный диапазон")
+        for index, subnet in calculate(network, computers):
+            hosts = list(subnet.hosts())
+            host_range = f"{hosts[0]} - {hosts[-1]}" if hosts else "нет"
+            print(
+                f"{index} | {computers[index - 1]} | "
+                f"{subnet.network_address}/{subnet.prefixlen} | "
+                f"{subnet.netmask} | {host_range}"
+            )
+        print()
+
+
+if __name__ == "__main__":
+    main()
