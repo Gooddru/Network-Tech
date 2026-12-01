@@ -1,5 +1,5 @@
 ## 📄 Условие задания  
-[Условие](./docs/lab01.pdfpdf)  
+[Условие](./docs/lab01.pdf)
 
 ## Отчет
 [Отчет](./report/3214BabichAP1.pdf)  
